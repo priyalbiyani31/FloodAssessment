@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flood Damage Assessment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background-color: #f5f7fb;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    .sidebar {
+      width: 230px;
+      height: 100vh;
+      background: #ffffff;
+      position: fixed;
+      padding: 22px 18px;
+      border-right: 1px solid #e6e6e6;
+    }
+
+    .brand-subtitle {
+      color: #6c757d;
+    }
+
+    .sidebar h5 {
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: #333;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      background-color: #e8f0ff;
+      color: #0d6efd;
+    }
+
+    .main {
+      margin-left: 250px;
+      padding: 24px;
+    }
+
+    .card-box {
+      border-radius: 14px;
+      padding: 20px;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-good {
+      background: #d1f7d6;
+      color: #157347;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-moderate {
+      background: #ffe7c2;
+      color: #b76b00;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-bad {
+      background: #ffd6d6;
+      color: #b02a37;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #e6e6e6;
+        padding: 16px;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 18px;
+      }
+
+      .sidebar a {
+        display: inline-flex;
+        align-items: center;
+        margin: 10px 8px 0 0;
+      }
+    }
+
+    @media (max-width: 575px) {
+      body {
+        background: #eef3f8;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 14px 14px 10px;
+      }
+
+      .sidebar h5 {
+        font-size: 1rem;
+      }
+
+      .brand-subtitle {
+        margin-bottom: 10px !important;
+      }
+
+      .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .sidebar a {
+        justify-content: center;
+        min-height: 44px;
+        margin: 0;
+        padding: 8px 6px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      .sidebar a i {
+        margin-right: 4px !important;
+      }
+
+      .main {
+        padding: 16px 12px 24px;
+      }
+
+      .page-title {
+        width: 100%;
+      }
+
+      .action-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+
+      .action-group .btn {
+        min-height: 44px;
+        margin: 0 !important;
+        padding-left: 8px;
+        padding-right: 8px;
+        white-space: normal;
+      }
+
+      .card-box {
+        border-radius: 10px;
+        padding: 16px;
+      }
+
+      .stat-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .stat-card h4 {
+        margin-bottom: 0;
+        font-size: 1.55rem;
+      }
+
+      .stat-card p {
+        text-align: right;
+      }
+
+      .table-responsive {
+        overflow: visible;
+      }
+
+      .assessment-table {
+        margin-bottom: 0;
+      }
+
+      .assessment-table thead {
+        display: none;
+      }
+
+      .assessment-table,
+      .assessment-table tbody,
+      .assessment-table tr,
+      .assessment-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .assessment-table tr {
+        border: 1px solid #e5eaf1;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .assessment-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 8px 0;
+        border: 0;
+        text-align: right;
+        word-break: break-word;
+      }
+
+      .assessment-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 0;
+      }
+
+      .assessment-table td:not(:first-child)::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        color: #6c757d;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .assessment-table .empty-state {
+        display: block;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h5>Madison County</h5>
+    <p class="brand-subtitle small mb-4">Flood Assessment</p>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="active">
+        <i class="bi bi-house me-2"></i>Dashboard
+      </a>
+      <a href="add-farm.html">
+        <i class="bi bi-plus-circle me-2"></i>Add
+      </a>
+      <a href="sync.html">
+        <i class="bi bi-cloud-upload me-2"></i>Sync
+      </a>
+    </nav>
+  </div>
+
+  <div class="main">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <h3 class="page-title mb-0">Dashboard</h3>
+      <div class="action-group">
+        <a href="add-farm.html" class="btn btn-primary me-2">+ New Assessment</a>
+        <a href="sync.html" class="btn btn-success">Sync Data</a>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="card-box stat-card">
+          <h4 id="totalCount">0</h4>
+          <p class="text-muted mb-0">Total Assessments</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card-box stat-card">
+          <h4 id="syncedCount">0</h4>
+          <p class="text-muted mb-0">Synced</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card-box stat-card">
+          <h4 id="pendingCount">0</h4>
+          <p class="text-muted mb-0">Pending</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card-box stat-card">
+          <h4 id="badCount">0</h4>
+          <p class="text-muted mb-0">Bad Condition</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Recent Assessments</h5>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle assessment-table">
+          <thead>
+            <tr>
+              <th>Address</th>
+              <th>Condition</th>
+              <th>Chickens</th>
+              <th>Status</th>
+              <th>Saved At</th>
+            </tr>
+          </thead>
+          <tbody id="farmTable">
+            <tr>
+              <td colspan="5" class="empty-state text-center text-muted">Loading assessments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadFarms();
+    });
+  </script>
+</body>
+</html>

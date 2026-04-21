@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sync Data</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background: #f5f7fb;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    .wrapper {
+      max-width: 760px;
+      margin: 32px auto;
+      padding: 0 14px;
+    }
+
+    .card-panel {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 575px) {
+      body {
+        background: #eef3f8;
+      }
+
+      .wrapper {
+        margin: 0 auto;
+        padding: 14px 12px 24px;
+      }
+
+      .page-header {
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+
+      .page-header h3 {
+        font-size: 1.35rem;
+      }
+
+      .page-header p {
+        font-size: 0.92rem;
+      }
+
+      .page-header .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .card-panel {
+        border-radius: 10px;
+        padding: 16px;
+      }
+
+      .summary-tile {
+        min-height: 92px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="page-header">
+      <div>
+        <h3 class="mb-1">Sync Offline Data</h3>
+        <p class="text-muted mb-0">Upload pending assessments when internet is available.</p>
+      </div>
+      <a href="index.html" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    <div class="card-panel">
+      <div class="mb-3">
+        <h6>Status</h6>
+        <p id="syncStatus" class="text-muted mb-0">Checking connection...</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="summary-tile border rounded p-3 text-center">
+            <h4 id="total" class="mb-1">0</h4>
+            <small class="text-muted">Total Records</small>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="summary-tile border rounded p-3 text-center">
+            <h4 id="pending" class="mb-1">0</h4>
+            <small class="text-muted">Pending Sync</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="syncMessage" class="mb-3"></div>
+
+      <div class="d-grid">
+        <button type="button" class="btn btn-success" onclick="syncFarms()">
+          Sync Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="api.js"></script>
+  <script>
+    window.onload = function () {
+      loadSyncStats();
+    };
+  </script>
+</body>
+</html>
